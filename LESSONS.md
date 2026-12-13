@@ -27,3 +27,15 @@ Read at the start of every session. One lesson per line group, with the measured
   from cached sprites gave 44 fps there and 60 fps in camp. Keep static layers cached.
 - Stage coordinates in web-eye are game pixels (800x450 here), not screenshot pixels: a click from a 2x screenshot
   must be halved.
+
+## 2026-12-13 (pętla gry)
+- In `BSim.step` the `else` with the auto-attack belonged to the melee y-steering `if`, so guards and fighters never
+  auto-attacked (only skills). After the fix melee hits use 0.62-0.84 × atk; balance re-run (40 runs): 41.6 matches
+  to the end, battles ~24 s, win rate by league 82/82/74/83 %, Grand Final 63 % (Liga Górska lv 10.5 -> 11.2).
+- After the Grand Final the save used to stay at `phase: "done"` with `round: 5`; "Graj dalej" then crashed on match
+  day (`teams[5]` undefined). Now `startChampSeason()` (finale button, and menu for old saves) starts a "sezon
+  mistrzów" in Liga Gwiezdna with a boss rematch, so other endings can be won on the same save.
+- `BSim.cast` must check `phase === "fight"`: taps during the 2.2 s end banner used to change the final score.
+- TextOv closed with ✕/Escape left `G.typing = true`, which silently disabled every keyboard shortcut.
+- Balance harness: expose sim functions on `window.__dbg` (BSim, enemyTeam, heroStats, applyMatch, nextDay, ...)
+  and run a scripted player in headless Chromium (`require('playwright')`, file:// of the decrypted page).
