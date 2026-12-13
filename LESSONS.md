@@ -39,3 +39,16 @@ Read at the start of every session. One lesson per line group, with the measured
 - TextOv closed with ✕/Escape left `G.typing = true`, which silently disabled every keyboard shortcut.
 - Balance harness: expose sim functions on `window.__dbg` (BSim, enemyTeam, heroStats, applyMatch, nextDay, ...)
   and run a scripted player in headless Chromium (`require('playwright')`, file:// of the decrypted page).
+
+## 2026-12-13 (grafika)
+- Flat single-gradient backgrounds read as "unfinished". What helped most: layered scenery (sky gradient with 3
+  stops, sun/moon glow, shaded cloud sprites, sea with horizon haze and a sun glint, meadow with light patches,
+  grass tufts and flowers scaled by depth, a vignette), outlined multi-blob trees, a stadium with roof, floodlights,
+  seat rows and LED boards, a perspective pitch with mowing stripes, and a soft shade crescent + highlight on heads
+  and bodies of the creatures.
+- Use a seeded RNG (`srand`) inside cached drawings, so a cache rebuilt after a resize looks the same.
+- Crop every cached layer to the part that is actually visible (`blit(c, key, 0, y0, W, H - y0, ...)`) and bake the
+  vignette into the cache with `source-atop` instead of drawing another full-screen layer each frame: in headless
+  Chromium the menu went 23 -> 34 fps from this alone.
+- Sea glints drawn after a cached land layer end up on the grass: draw sky+sea, then the live sea effects, then the
+  land layer on top.
