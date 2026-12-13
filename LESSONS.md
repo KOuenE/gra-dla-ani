@@ -52,3 +52,13 @@ Read at the start of every session. One lesson per line group, with the measured
   Chromium the menu went 23 -> 34 fps from this alone.
 - Sea glints drawn after a cached land layer end up on the grass: draw sky+sea, then the live sea effects, then the
   land layer on top.
+
+## 2026-12-13 (styl „pluszowy”)
+- Clean scenery alone still read as "soulless". A theme that matches the title worked better: fluffy cheek tufts and a
+  cowlick on the creatures, bigger eyes with a gradient iris and two highlights, a rim light on the head, chest fluff,
+  stitched (dashed) inner borders on panels and buttons, paper grain + warm/cool grade baked into the background
+  caches, slightly blurred far layers, soft sun rays, and idle "personality" in the camp (yawn, wave, look around,
+  hop, wash paw, eyes follow the pointer, emote bubbles).
+- Spreading allies apart inside `BSim` changed balance (last league 85% -> 75% over 30 runs), because `nearest()`
+  weighs y. Separate them only when drawing (`u.oy`, smoothed), and keep the sim untouched.
+- Grain baked with `source-atop` must stay faint (alpha <= ~15/255 per pixel); 34/255 looked like TV noise.
