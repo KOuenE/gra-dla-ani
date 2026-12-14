@@ -1,0 +1,78 @@
+# Lessons ledger (append-only)
+
+Read at the start of every session. One lesson per line group, with the measured fact.
+
+## 2026-11-21
+- The whole game lives encrypted inside `index.html` (AES-GCM, PBKDF2 600 000 rounds, 3 key slots = 3 passwords).
+  Every key slot unwraps the same content key, so re-encrypt with the decrypted content key and keep the `w` array
+  as it is: all old passwords keep working. Round trip checked: decrypt(encrypt(x)) == x byte for byte.
+- `beforeunload` saves the game state, so `localStorage.clear(); location.reload()` does NOT give a fresh game in a
+  test: the old state is written back on unload. Stub `__app.save` first.
+- New features go in their own `<script>` placed before the main bundle (it only defines `window.__ania`); the bundle
+  calls it after the scenes are registered. Five one-line hooks in the bundle: init, camp depth list, camp effects
+  layer (under the UI), battle units built, one simulated day. Keeping the bundle untouched otherwise made every
+  feature testable on its own.
+- Camp tutorial values after the first days are "upgrades", "injury", "bed", "standings" (not only "done"): a guard
+  on `tuto.camp === "done"` hid every new feature after the first upgrade hint.
+- Overlays freeze `scene.frame`, so anything that walks in the camp waits while the newspaper is open (wanted).
+- Test in the browser with `tools/web-eye` (`serve`, `drive --stage 650x450 --browser /opt/pw-browsers/chromium`,
+  `send`); its Python Playwright needs `pip install playwright==1.58.0` against the preinstalled Chromium.
+
+## 2026-11-21 (nowa gra)
+- The game is now an original title (own engine, art, synth music); the old bundle and its audio are gone:
+  plain build 560 KB instead of 2.4 MB. Source lives only inside the encrypted payload, as one script.
+- A headless balance run (whole game, auto-casting player, 30 runs) is the quick check after any stat change:
+  last run 42 matches to the end, battles ~30 s, win rate by league 92/66/79/84 %.
+- Headless Chromium draws ~110 crowd heads per frame at 41 fps; drawing the arena once into a buffer and the crowd
+  from cached sprites gave 44 fps there and 60 fps in camp. Keep static layers cached.
+- Stage coordinates in web-eye are game pixels (800x450 here), not screenshot pixels: a click from a 2x screenshot
+  must be halved.
+
+## 2026-12-13 (pętla gry)
+- In `BSim.step` the `else` with the auto-attack belonged to the melee y-steering `if`, so guards and fighters never
+  auto-attacked (only skills). After the fix melee hits use 0.62-0.84 × atk; balance re-run (40 runs): 41.6 matches
+  to the end, battles ~24 s, win rate by league 82/82/74/83 %, Grand Final 63 % (Liga Górska lv 10.5 -> 11.2).
+- After the Grand Final the save used to stay at `phase: "done"` with `round: 5`; "Graj dalej" then crashed on match
+  day (`teams[5]` undefined). Now `startChampSeason()` (finale button, and menu for old saves) starts a "sezon
+  mistrzów" in Liga Gwiezdna with a boss rematch, so other endings can be won on the same save.
+- `BSim.cast` must check `phase === "fight"`: taps during the 2.2 s end banner used to change the final score.
+- TextOv closed with ✕/Escape left `G.typing = true`, which silently disabled every keyboard shortcut.
+- Balance harness: expose sim functions on `window.__dbg` (BSim, enemyTeam, heroStats, applyMatch, nextDay, ...)
+  and run a scripted player in headless Chromium (`require('playwright')`, file:// of the decrypted page).
+
+## 2026-12-13 (grafika)
+- Flat single-gradient backgrounds read as "unfinished". What helped most: layered scenery (sky gradient with 3
+  stops, sun/moon glow, shaded cloud sprites, sea with horizon haze and a sun glint, meadow with light patches,
+  grass tufts and flowers scaled by depth, a vignette), outlined multi-blob trees, a stadium with roof, floodlights,
+  seat rows and LED boards, a perspective pitch with mowing stripes, and a soft shade crescent + highlight on heads
+  and bodies of the creatures.
+- Use a seeded RNG (`srand`) inside cached drawings, so a cache rebuilt after a resize looks the same.
+- Crop every cached layer to the part that is actually visible (`blit(c, key, 0, y0, W, H - y0, ...)`) and bake the
+  vignette into the cache with `source-atop` instead of drawing another full-screen layer each frame: in headless
+  Chromium the menu went 23 -> 34 fps from this alone.
+- Sea glints drawn after a cached land layer end up on the grass: draw sky+sea, then the live sea effects, then the
+  land layer on top.
+
+## 2026-12-13 (styl „pluszowy”)
+- Clean scenery alone still read as "soulless". A theme that matches the title worked better: fluffy cheek tufts and a
+  cowlick on the creatures, bigger eyes with a gradient iris and two highlights, a rim light on the head, chest fluff,
+  stitched (dashed) inner borders on panels and buttons, paper grain + warm/cool grade baked into the background
+  caches, slightly blurred far layers, soft sun rays, and idle "personality" in the camp (yawn, wave, look around,
+  hop, wash paw, eyes follow the pointer, emote bubbles).
+- Spreading allies apart inside `BSim` changed balance (last league 85% -> 75% over 30 runs), because `nearest()`
+  weighs y. Separate them only when drawing (`u.oy`, smoothed), and keep the sim untouched.
+- Grain baked with `source-atop` must stay faint (alpha <= ~15/255 per pixel); 34/255 looked like TV noise.
+
+## 2026-12-14 (wszystkie ekrany)
+- Review every screen, overlays and finale included, from contact sheets (4 shots per sheet), not only the camp and
+  the battle. Most of what still looked "weak" was a layout fault, not a style one: text over a character's ears,
+  a character floating above water, a tutorial bubble peeking out from under an open window, a toast over a title.
+- A portrait in a framed card (pastel gradient, slow rays, inner white rim, a small stat badge) reads far better than
+  a bare sprite next to text. Locked items look inviting in pastel with a "?" and a padlock; grey-brown looked broken.
+- A mini-game window needs a whole little scene inside its frame (sky, sun, far hills, a pier the cat sits on): keep
+  the character inside the frame, or it looks pasted on.
+- Hold toasts while an overlay is open (`!t.t && G.ov.length`), and hide camp hints under overlays.
+- `ctx.filter` (brightness, blur) is ignored by Safari: a "silhouette" made with it showed the hidden character there.
+- Panels and buttons: soft double shadow + inner bevel + a darker lip under buttons look cleaner than dashed stitching.
+- Ciphertext is base64, so the password digits can turn up in it by chance; encrypt again with a new IV if so,
+  to avoid a false alarm when someone greps the repo for the password.
