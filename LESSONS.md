@@ -92,3 +92,19 @@ Read at the start of every session. One lesson per line group, with the measured
 - The frog's eyes sit on top of its head: lift hats for it, or a cap covers the eyes.
 - A label squeezed with `max` can still touch the icon on its left; give the label room (wider button) instead.
 - Toasts at the top must clear the HUD bar (centre at y ≈ 86), or they cover the league name.
+
+## 2026-12-14 (cała gra od nowa)
+- Every screen outside the camp and the match (splash, menu, names, story, epilog, finale) uses one shared vista:
+  sky with sun or moon, sea, a cliff with the lighthouse, meadow. Pass options (time of day, lit lamp, rock, aurora)
+  instead of copying the scene, and cache the sky and the ground separately per mode, so one change fixes all screens.
+- A parameter shadowed by a local with the same short name (`a` for alpha and for the beam angle) only shows up over
+  time: the lighthouse beam got brighter every frame. Name locals after what they hold.
+- Overlay windows share one grammar: paper panel, ribbon title, dark ink text in the title font, a tinted inset
+  "stage" for the picture, chips for small facts, one main button. A window that keeps an older tint (the blue fishing
+  window) stands out at once, so check every window again after a restyle, not only the ones that were changed.
+- Show what is locked instead of empty space: ghost cards (dashed edge, faded preview, padlock, a chip with the league
+  that unlocks it) fill a half-empty shop page and give the player a goal. Never ghost a secret item.
+- A disabled button should say why: one short line above it ("Brakuje N ★ do ulepszenia").
+- To prove a visual round did not touch the rules, diff the top-level blocks (functions, classes, consts) of the old
+  and new file; a balance simulation with random numbers only shows noise.
+- `cd dir && (a) & (b) &` changes the directory only for the first background job; give every job absolute paths.
