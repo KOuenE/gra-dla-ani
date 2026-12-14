@@ -76,3 +76,19 @@ Read at the start of every session. One lesson per line group, with the measured
 - Panels and buttons: soft double shadow + inner bevel + a darker lip under buttons look cleaner than dashed stitching.
 - Ciphertext is base64, so the password digits can turn up in it by chance; encrypt again with a new IV if so,
   to avoid a false alarm when someone greps the repo for the password.
+
+## 2026-12-14 (postacie i mecz)
+- Draw a character in two passes: first every part (tail, legs, body, arms, ears, head) filled and stroked in the
+  line colour as one silhouette, then all the fills on top. That gives one clean "sticker" outline; stroking each part
+  on its own made the joints look like separate pieces (arms read as donuts).
+- A radial shade clipped only to the head ellipse stops at the ellipse edge while the cheek tufts next to it stay flat,
+  so the head looks like a glass bubble. Use the same gradient object for each part of the head (tufts, cowlick,
+  ellipse), each clipped to its own path and drawn back to front, and keep the white sheen faint (about .13).
+- A half-transparent character (a knocked-out unit) must be drawn whole into an offscreen canvas and then put on screen
+  with `globalAlpha`; otherwise the inner outlines show through the body.
+- In melee all units end up on one row. Spread them only when drawing: each unit keeps its own lane (`u.oy`) and is
+  pushed sideways (`u.ox`) from anyone on the same or the next row (at least ~32 px apart there, or the cat in front
+  hides the face behind it). Tap areas and damage numbers must use the same offsets.
+- The frog's eyes sit on top of its head: lift hats for it, or a cap covers the eyes.
+- A label squeezed with `max` can still touch the icon on its left; give the label room (wider button) instead.
+- Toasts at the top must clear the HUD bar (centre at y ≈ 86), or they cover the league name.
