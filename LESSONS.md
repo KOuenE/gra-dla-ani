@@ -110,3 +110,21 @@ Read at the start of every session. One lesson per line group, with the measured
 - `cd dir && (a) & (b) &` changes the directory only for the first background job; give every job absolute paths.
 - Hang a label like "KRYT!" on the particle of its number (`floatText` returns it) and keep fresh floating texts
   apart: if a new one would land on a young one, lift it above. A burst of crits stays readable.
+
+## 2026-12-14 (postacie od nowa: łapki)
+- Arms start at the sides of the body. Above ~95° the raise angle is compressed, so a raised paw ends beside the
+  cheek and never covers an eye. Draw lowered arms before the head and raised arms after it.
+- Draw a character in layers: one shared outline pass for the whole silhouette, then fills from back to front, then
+  cel shadow and rim light. Draw small details (paw beans, toe lines, extra eye sparkle) only when the transform scale
+  is above ~1.75, or they turn into noise at camp size.
+- A held prop must start at the computed paw position. The fishing rod was drawn at a fixed point and came out of
+  the cat's cheek. `crit` takes `o.hold = [left, right]`: each item is drawn in the paw's own frame, and small
+  knuckles are drawn over the grip so the paw holds it.
+- In a narrow table row use a round avatar (the head in a clipped circle), not a whole tiny character that sticks
+  out of the row.
+- A toast that started before a window opened must slide away while any window is open and come back afterwards;
+  otherwise it covers the window's ribbon title.
+- Rebuild from the clean base every time (art script, then the fix script) instead of patching an already patched
+  file: once a header has changed, its replacement can no longer find it.
+- Judge small props zoomed in: render at deviceScaleFactor 5 and crop. At 1x a dumbbell that reads as a stick looks
+  fine.
