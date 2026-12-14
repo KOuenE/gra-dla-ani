@@ -62,3 +62,17 @@ Read at the start of every session. One lesson per line group, with the measured
 - Spreading allies apart inside `BSim` changed balance (last league 85% -> 75% over 30 runs), because `nearest()`
   weighs y. Separate them only when drawing (`u.oy`, smoothed), and keep the sim untouched.
 - Grain baked with `source-atop` must stay faint (alpha <= ~15/255 per pixel); 34/255 looked like TV noise.
+
+## 2026-12-14 (wszystkie ekrany)
+- Review every screen, overlays and finale included, from contact sheets (4 shots per sheet), not only the camp and
+  the battle. Most of what still looked "weak" was a layout fault, not a style one: text over a character's ears,
+  a character floating above water, a tutorial bubble peeking out from under an open window, a toast over a title.
+- A portrait in a framed card (pastel gradient, slow rays, inner white rim, a small stat badge) reads far better than
+  a bare sprite next to text. Locked items look inviting in pastel with a "?" and a padlock; grey-brown looked broken.
+- A mini-game window needs a whole little scene inside its frame (sky, sun, far hills, a pier the cat sits on): keep
+  the character inside the frame, or it looks pasted on.
+- Hold toasts while an overlay is open (`!t.t && G.ov.length`), and hide camp hints under overlays.
+- `ctx.filter` (brightness, blur) is ignored by Safari: a "silhouette" made with it showed the hidden character there.
+- Panels and buttons: soft double shadow + inner bevel + a darker lip under buttons look cleaner than dashed stitching.
+- Ciphertext is base64, so the password digits can turn up in it by chance; encrypt again with a new IV if so,
+  to avoid a false alarm when someone greps the repo for the password.
