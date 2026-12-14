@@ -108,3 +108,5 @@ Read at the start of every session. One lesson per line group, with the measured
 - To prove a visual round did not touch the rules, diff the top-level blocks (functions, classes, consts) of the old
   and new file; a balance simulation with random numbers only shows noise.
 - `cd dir && (a) & (b) &` changes the directory only for the first background job; give every job absolute paths.
+- Hang a label like "KRYT!" on the particle of its number (`floatText` returns it) and keep fresh floating texts
+  apart: if a new one would land on a young one, lift it above. A burst of crits stays readable.
