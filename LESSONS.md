@@ -211,3 +211,15 @@ Read at the start of every session. One lesson per line group, with the measured
 - Many small things on the ground need light objects, not a full hidden character for each one.
 - When too many blood stains are drawn, remove the small ones first, or the big pools vanish.
 - A preview tool that skips drawing can spoil cached pictures. Check a strange picture without the shortcut first.
+
+## 2026-12-23 (nowe ruchy, bronie, pułapki i życie obozu)
+- Blood drops must be nearly round and very different in size. Long thin tails look like needles, and equal drops with a
+  highlight on each look like beads. Give only the biggest drops a highlight.
+- In a brawl, fewer texts read better: add small damage numbers together, drop labels that repeat what the number already
+  shows, and limit heals to two at a time.
+- Turn a whole body (flip, roll, spin) with its own unsmoothed value. Smoothing a full turn unwinds it backwards.
+- New help for the player (barrel, fish, rage, combo) makes the game too easy at once. Play whole seasons again in every
+  play style, then make the rivals stronger until the numbers are back.
+- A bar that fills during a match must be measured in real matches. The first version never filled before the end.
+- Give every new 3D prop a flat 2D version, because the weakest phones use a still background and would not show it.
+- A test that waits in the camp is stopped by a visitor scene. Switch visitors off in the test before blaming the game.
