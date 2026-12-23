@@ -223,3 +223,22 @@ Read at the start of every session. One lesson per line group, with the measured
 - A bar that fills during a match must be measured in real matches. The first version never filled before the end.
 - Give every new 3D prop a flat 2D version, because the weakest phones use a still background and would not show it.
 - A test that waits in the camp is stopped by a visitor scene. Switch visitors off in the test before blaming the game.
+
+## 2026-12-23 (three.js prosto na ekran, wzmocnienia, 14x gore, droga pokoju)
+- Draw WebGL straight on the screen and keep the 2D canvas transparent on top for texts only. No more copying of every
+  frame. Two worlds in one frame (a page turn) still need the old copy route, so keep it.
+- Per-frame effect queues must also be cleared in frames that skip the world (an open window). Otherwise shields and
+  glows add up and burn to white.
+- Blood that stays: stamp every drop once into one big texture and shade it wet. Cost does not grow with the amount.
+  Measured per execution: 2,900-5,300 drops and 26-114 pieces, before at most 420 and 24.
+- A pacifist route is not "blood off" with new words. It needs its own verbs (pet, hug, treat, dance), its own prize for
+  reading the rival (wishes), its own look for the beaten side (sits and waves), and its own ending.
+- Relabel by wrapping the few text functions with one dictionary, then run every string of the game through it and list
+  what still talks about fighting. Buttons share labels with fight texts, so map those where they are drawn.
+- A wrapper added later does not cover a save that was loaded at start. Old saves without the new field must be fixed in
+  both places. Here the "never fought" counter would have started from zero and given the peace ending for free.
+- Whole games by a bot without drawing take 2 s each, so tune with numbers. Matches to win the cup, active player:
+  before 49-52, now sword 43, full blood 43, peace 41 (first try 29, too easy).
+- Test each power-up alone against an even rival (win rate near 50%). With a weak rival everything shows 100%.
+- Compare speed only on the same scene. The old version was once measured still on the transition screen, and it looked
+  three times faster than it was.
