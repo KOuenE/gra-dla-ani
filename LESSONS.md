@@ -197,3 +197,29 @@ Read at the start of every session. One lesson per line group, with the measured
 - Start every new move slowly (about 0.17 s), and give walk/stand a small dead zone so a pushed fighter does not twitch.
 - Two live pictures of the same character need two models, or they pull one model between two poses.
 - A sheet tool must switch off picture caching, or every step shows the first frame.
+
+## 2026-12-23 (proste miecze, mocniejsze gore, wersja bez krwi)
+- Do not get a blade's direction from the arm angles. Plan the blade direction itself (out, up, forward) for every key
+  pose, and turn the weapon to it after the arm is solved. Then it stays straight in every pose, facing and body tilt.
+- Measure it in real matches: angle from vertical at rest, jumps between frames, tip below the ground. First check which
+  axis the model really uses, and skip parts that are hidden, or the numbers mean nothing.
+- "Off" must switch off the whole feature: pictures, sounds, texts, rewards, stats, quests and visitor scenes. Use one
+  function that answers "is it on", and give the quiet version its own rewards so nothing is lost.
+- Test the off version with a save that already has everything from the on version, and read every text drawn on screen.
+- When the fight stops (finishing blow, end of match), everything timed by the fight freezes: slash trails, shots,
+  shields. Clear them at that moment.
+- Many small things on the ground need light objects, not a full hidden character for each one.
+- When too many blood stains are drawn, remove the small ones first, or the big pools vanish.
+- A preview tool that skips drawing can spoil cached pictures. Check a strange picture without the shortcut first.
+
+## 2026-12-23 (nowe ruchy, bronie, pułapki i życie obozu)
+- Blood drops must be nearly round and very different in size. Long thin tails look like needles, and equal drops with a
+  highlight on each look like beads. Give only the biggest drops a highlight.
+- In a brawl, fewer texts read better: add small damage numbers together, drop labels that repeat what the number already
+  shows, and limit heals to two at a time.
+- Turn a whole body (flip, roll, spin) with its own unsmoothed value. Smoothing a full turn unwinds it backwards.
+- New help for the player (barrel, fish, rage, combo) makes the game too easy at once. Play whole seasons again in every
+  play style, then make the rivals stronger until the numbers are back.
+- A bar that fills during a match must be measured in real matches. The first version never filled before the end.
+- Give every new 3D prop a flat 2D version, because the weakest phones use a still background and would not show it.
+- A test that waits in the camp is stopped by a visitor scene. Switch visitors off in the test before blaming the game.
