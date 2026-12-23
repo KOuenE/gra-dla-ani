@@ -76,3 +76,69 @@ Read at the start of every session. One lesson per line group, with the measured
 - Panels and buttons: soft double shadow + inner bevel + a darker lip under buttons look cleaner than dashed stitching.
 - Ciphertext is base64, so the password digits can turn up in it by chance; encrypt again with a new IV if so,
   to avoid a false alarm when someone greps the repo for the password.
+
+## 2026-12-14 (postacie i mecz)
+- Draw a character in two passes: first every part (tail, legs, body, arms, ears, head) filled and stroked in the
+  line colour as one silhouette, then all the fills on top. That gives one clean "sticker" outline; stroking each part
+  on its own made the joints look like separate pieces (arms read as donuts).
+- A radial shade clipped only to the head ellipse stops at the ellipse edge while the cheek tufts next to it stay flat,
+  so the head looks like a glass bubble. Use the same gradient object for each part of the head (tufts, cowlick,
+  ellipse), each clipped to its own path and drawn back to front, and keep the white sheen faint (about .13).
+- A half-transparent character (a knocked-out unit) must be drawn whole into an offscreen canvas and then put on screen
+  with `globalAlpha`; otherwise the inner outlines show through the body.
+- In melee all units end up on one row. Spread them only when drawing: each unit keeps its own lane (`u.oy`) and is
+  pushed sideways (`u.ox`) from anyone on the same or the next row (at least ~32 px apart there, or the cat in front
+  hides the face behind it). Tap areas and damage numbers must use the same offsets.
+- The frog's eyes sit on top of its head: lift hats for it, or a cap covers the eyes.
+- A label squeezed with `max` can still touch the icon on its left; give the label room (wider button) instead.
+- Toasts at the top must clear the HUD bar (centre at y ≈ 86), or they cover the league name.
+
+## 2026-12-14 (cała gra od nowa)
+- Every screen outside the camp and the match (splash, menu, names, story, epilog, finale) uses one shared vista:
+  sky with sun or moon, sea, a cliff with the lighthouse, meadow. Pass options (time of day, lit lamp, rock, aurora)
+  instead of copying the scene, and cache the sky and the ground separately per mode, so one change fixes all screens.
+- A parameter shadowed by a local with the same short name (`a` for alpha and for the beam angle) only shows up over
+  time: the lighthouse beam got brighter every frame. Name locals after what they hold.
+- Overlay windows share one grammar: paper panel, ribbon title, dark ink text in the title font, a tinted inset
+  "stage" for the picture, chips for small facts, one main button. A window that keeps an older tint (the blue fishing
+  window) stands out at once, so check every window again after a restyle, not only the ones that were changed.
+- Show what is locked instead of empty space: ghost cards (dashed edge, faded preview, padlock, a chip with the league
+  that unlocks it) fill a half-empty shop page and give the player a goal. Never ghost a secret item.
+- A disabled button should say why: one short line above it ("Brakuje N ★ do ulepszenia").
+- To prove a visual round did not touch the rules, diff the top-level blocks (functions, classes, consts) of the old
+  and new file; a balance simulation with random numbers only shows noise.
+- `cd dir && (a) & (b) &` changes the directory only for the first background job; give every job absolute paths.
+- Hang a label like "KRYT!" on the particle of its number (`floatText` returns it) and keep fresh floating texts
+  apart: if a new one would land on a young one, lift it above. A burst of crits stays readable.
+
+## 2026-12-14 (postacie od nowa: łapki)
+- Arms start at the sides of the body. Above ~95° the raise angle is compressed, so a raised paw ends beside the
+  cheek and never covers an eye. Draw lowered arms before the head and raised arms after it.
+- Draw a character in layers: one shared outline pass for the whole silhouette, then fills from back to front, then
+  cel shadow and rim light. Draw small details (paw beans, toe lines, extra eye sparkle) only when the transform scale
+  is above ~1.75, or they turn into noise at camp size.
+- A held prop must start at the computed paw position. The fishing rod was drawn at a fixed point and came out of
+  the cat's cheek. `crit` takes `o.hold = [left, right]`: each item is drawn in the paw's own frame, and small
+  knuckles are drawn over the grip so the paw holds it.
+- In a narrow table row use a round avatar (the head in a clipped circle), not a whole tiny character that sticks
+  out of the row.
+- A toast that started before a window opened must slide away while any window is open and come back afterwards;
+  otherwise it covers the window's ribbon title.
+- Rebuild from the clean base every time (art script, then the fix script) instead of patching an already patched
+  file: once a header has changed, its replacement can no longer find it.
+- Judge small props zoomed in: render at deviceScaleFactor 5 and crop. At 1x a dumbbell that reads as a stick looks
+  fine.
+
+## 2026-12-23 (three.js, nowy interfejs, poradnik, krew)
+- The world, the characters and the portraits are now real 3D (three.js, bundled into the page), all built from code.
+  The 2D canvas still draws the HUD and windows. Without WebGL the old 2D drawing is used as a fallback.
+- One offscreen renderer draws every scene. On slow machines the background is cached and characters become sprites,
+  so any new per-character option must go through all three paths: live 3D, sprite and 2D fallback.
+- Calm look: few saturated colours, real light, no sparkles on every element. Windows share one frame (walnut, thin
+  brass line, paper). Check every window after a restyle: the ones that draw their own frame keep the old look.
+- A tutorial should read the game state, not a fixed list: pick one tip from what is true now, finish it when the
+  player does the thing, and show at most one optional tip per day. Keep it non-blocking and easy to turn off.
+- Hide the tip card while a toast is on screen; both live at the top centre.
+- Blood is off by default, asked once before a new game and changeable in the options. It is drawing only: it never
+  touches the match simulation.
+- Any new question before "Nowa gra" breaks click-through tests that expect the story at once: update them together.
