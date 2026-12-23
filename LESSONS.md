@@ -128,3 +128,17 @@ Read at the start of every session. One lesson per line group, with the measured
   file: once a header has changed, its replacement can no longer find it.
 - Judge small props zoomed in: render at deviceScaleFactor 5 and crop. At 1x a dumbbell that reads as a stick looks
   fine.
+
+## 2026-12-23 (three.js, nowy interfejs, poradnik, krew)
+- The world, the characters and the portraits are now real 3D (three.js, bundled into the page), all built from code.
+  The 2D canvas still draws the HUD and windows. Without WebGL the old 2D drawing is used as a fallback.
+- One offscreen renderer draws every scene. On slow machines the background is cached and characters become sprites,
+  so any new per-character option must go through all three paths: live 3D, sprite and 2D fallback.
+- Calm look: few saturated colours, real light, no sparkles on every element. Windows share one frame (walnut, thin
+  brass line, paper). Check every window after a restyle: the ones that draw their own frame keep the old look.
+- A tutorial should read the game state, not a fixed list: pick one tip from what is true now, finish it when the
+  player does the thing, and show at most one optional tip per day. Keep it non-blocking and easy to turn off.
+- Hide the tip card while a toast is on screen; both live at the top centre.
+- Blood is off by default, asked once before a new game and changeable in the options. It is drawing only: it never
+  touches the match simulation.
+- Any new question before "Nowa gra" breaks click-through tests that expect the story at once: update them together.
