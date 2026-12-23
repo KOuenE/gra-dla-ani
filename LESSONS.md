@@ -171,3 +171,18 @@ Read at the start of every session. One lesson per line group, with the measured
 - Home-screen install needs real files next to the page (manifest, PNG icons). The page is replaced after unlocking, so
   the tags belong both in the lock page and in the game. On iPhone the installed game has its own separate save.
 - Check leaks with fixed-string search. A dot in a pattern matches any character and gives false alarms in ciphertext.
+
+## 2026-12-23 (iPhone, odbijanie ciosów, protezy, bossowie)
+- Safari starts sound only when the finger lifts (touchend, click), not on touch down. Unlock audio there, and again
+  after the page comes back from the background.
+- Safari opens the keyboard only if the text field gets focus inside the touch event itself. A focus one frame later or
+  from a timer does nothing. Decide in touchend what was tapped, focus at once, and keep the window above the keyboard.
+- iPhone takes the graphics context away from a page in the background. Hold the last picture until it is back, and use
+  the 2D version only if it does not return.
+- The Safari engine can be tested on Linux (webkit2gtk-driver). It catches a lot, but it is not an iPhone: keyboard,
+  silent switch and haptics still need a real phone.
+- A timed tap needs a clear warning, a visible closing ring, a wide window, and one frozen first try that teaches it.
+- A tap that belongs to one action (a parry) must be used up, or the finger lift triggers a second action.
+- When a test fails now and then, log the state frame by frame before touching the game. Here the test was wrong: the
+  tapped cat had a ready power, and that tap correctly fired the power.
+- Losing a limb must give the player a choice and a bonus, never only a penalty. One cat at a time.
