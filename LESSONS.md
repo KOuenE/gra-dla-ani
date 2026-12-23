@@ -159,3 +159,15 @@ Read at the start of every session. One lesson per line group, with the measured
   skipped, and the test plays every scene with every choice.
 - During a cut: slow motion, a close camera, fewer white flashes. A bright flash hides the very thing to be seen.
 - Slow software rendering: step frames by hand and draw only the captured ones. Run independent checks in parallel.
+
+## 2026-12-23 (dobijanie, trofea, ekran główny, płynność)
+- When the match is frozen for a finishing move, everything that runs on match time stops too: the white hit flash,
+  bleeding, timers. Fade those by hand, block all other damage, and always end the pause by itself after a few seconds.
+- A slow phone and a phone locked to 30 frames (battery saver) look the same at first. Lower the quality by one small
+  step and measure again. If nothing got faster, put the picture back and stop.
+- Merge damage numbers that land close together and give big messages one fixed place. Moving labels around a crowd
+  still leaves them on top of each other.
+- Buttons at the screen edge must respect the notch (safe-area insets), and coach arrows must follow the moved buttons.
+- Home-screen install needs real files next to the page (manifest, PNG icons). The page is replaced after unlocking, so
+  the tags belong both in the lock page and in the game. On iPhone the installed game has its own separate save.
+- Check leaks with fixed-string search. A dot in a pattern matches any character and gives false alarms in ciphertext.
