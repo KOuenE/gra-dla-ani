@@ -142,3 +142,20 @@ Read at the start of every session. One lesson per line group, with the measured
 - Blood is off by default, asked once before a new game and changeable in the options. It is drawing only: it never
   touches the match simulation.
 - Any new question before "Nowa gra" breaks click-through tests that expect the story at once: update them together.
+
+## 2026-12-23 (telefon, miecze, odcinanie, scenki z gośćmi)
+- Phone first: play by finger, full width, and turn the picture when the phone is held upright. Test with real touch
+  events in both positions, not only with mouse clicks.
+- Three blood levels: none, mild, full. Texts, quests and rewards must work on every level. A quest that counts
+  "cut limbs" needs its own counter for the levels where nothing is cut off ("disarmed"), or it can never be finished.
+- The 2D fallback cannot draw a single limb or a lone sword. It drew the whole cat instead. Cap the blood level there
+  and give each new 3D-only thing a 2D answer.
+- Measure the main feature with numbers. Cutting looked fine in forced screenshots, but in real play the paw often
+  stayed on, because the cat that made the cut had no sword. A failed cut now raises the chance of the next one.
+- A balance test that runs only the bare match simulation does not see finger cuts or swords. Run the real battle
+  scene, with an active player, with AUTO and with no cuts, and compare the three.
+- State that is cleared in the drawing code never clears in a test that does not draw. Check the test before the game.
+- Visitors come as short scenes: walk in, speak, let the player choose, react, give a reward. Every scene can be
+  skipped, and the test plays every scene with every choice.
+- During a cut: slow motion, a close camera, fewer white flashes. A bright flash hides the very thing to be seen.
+- Slow software rendering: step frames by hand and draw only the captured ones. Run independent checks in parallel.
