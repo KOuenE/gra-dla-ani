@@ -186,3 +186,14 @@ Read at the start of every session. One lesson per line group, with the measured
 - When a test fails now and then, log the state frame by frame before touching the game. Here the test was wrong: the
   tapped cat had a ready power, and that tap correctly fired the power.
 - Losing a limb must give the player a choice and a bonus, never only a penalty. One cat at a time.
+
+## 2026-12-23 (ręce i miecze wchodzące w głowę)
+- Smooth motion numbers do not mean the picture is right. Look at every animation on a sheet, big, step by step. The
+  hands moved smoothly straight through the head, and only a sheet showed it.
+- Big-head characters with short arms cannot use plain joint angles for raised arms. After posing, push the hand and the
+  blade out of the head and body shapes, then bend the arm to reach the hand (two-bone solve).
+- Blend arm rotation as quaternions. Blending the angles one by one makes the arm spin around itself.
+- When a character turns around, mirror the stored pose too. Otherwise the weapon changes hands and swings back.
+- Start every new move slowly (about 0.17 s), and give walk/stand a small dead zone so a pushed fighter does not twitch.
+- Two live pictures of the same character need two models, or they pull one model between two poses.
+- A sheet tool must switch off picture caching, or every step shows the first frame.
