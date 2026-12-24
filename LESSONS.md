@@ -257,3 +257,18 @@ Read at the start of every session. One lesson per line group, with the measured
 - New tricks for the player make the game easier even when a bot uses only half of them. Matches to win the cup, active
   player: 45 before, 34 with the tricks, 41 after rivals got 10% more health and 6% more strength.
 - Freezing the clock with the browser test tool also takes over the frame loop, and scenes vanish. Replace only Date.
+
+## 2026-12-24 (druga runda: obraz, dźwięk, początek gry)
+- Play the first ten minutes as a stranger. The first match came only after four camp days, so a new player saw no fight
+  and no finisher. A short show match right after naming the team fixes it. It uses borrowed weapons and no league points.
+- One tip at a time. The parry lesson and the combo lesson came up together in the first fight, and nobody could tell
+  what to tap. A lesson now waits until the previous one is gone.
+- Measure sound like speed: render every effect to memory and print its peak. A normal hit peaked at 0.05 of 1.0. After
+  layering (low thump, noise snap, short room) hits sit at 0.3-0.7, with a limiter so nothing clips.
+- A light only behind the actors looks great on an empty stage and hides the actors. Night films needed a front light.
+- Simplified models by merging near points: 4.2 to 1.5 million triangles per frame, and a frame draws about 25% faster
+  in the software renderer. Never do it to thin things: whiskers turned into white splinters.
+- A new method on the character class was missing on the class for loose body parts. One film crashed, and the safety net
+  turned 3D off for the whole session. Now one bad character is skipped, and 3D goes off only after 20 failed frames.
+- Run every film after a shared change, not a sample. The first picks passed, and the broken one was the tenth.
+- A blurred, darker crowd behind the fighters does more for readability than any detail on the fighters.
