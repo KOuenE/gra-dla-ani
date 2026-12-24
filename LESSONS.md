@@ -242,3 +242,18 @@ Read at the start of every session. One lesson per line group, with the measured
 - Test each power-up alone against an even rival (win rate near 50%). With a weak rival everything shows 100%.
 - Compare speed only on the same scene. The old version was once measured still on the transition screen, and it looked
   three times faster than it was.
+
+## 2026-12-24 (22 filmy na ostatni cios, nowe modele, mechaniki)
+- A finisher film needs its own empty stage: two actors, one backdrop, one light, everyone else hidden. Then every film
+  is only a list of moments (time, pose, camera, effect), and a new one takes a few lines.
+- Characters look alive from many small things at once: blinking, a mouth that moves only while text is being typed,
+  eyes on the speaker, hands that follow the kind of sentence. Arms alone always look like a puppet.
+- Give a crowd its hats, scarves and flags as separate copies only for those who wear them. Triangles fell from 1.2
+  million to 327 thousand with the same look.
+- See-through light beams add up with everything behind them. One strength looked right at night and burned the stands
+  white in the evening arena. Look at every arena, not at one.
+- A shield bubble grows with the body. On a giant it hid the giant, so give big units less damage instead.
+- Two buttons in one place show up only when both are ready at the same moment. Test new buttons with everything on.
+- New tricks for the player make the game easier even when a bot uses only half of them. Matches to win the cup, active
+  player: 45 before, 34 with the tricks, 41 after rivals got 10% more health and 6% more strength.
+- Freezing the clock with the browser test tool also takes over the frame loop, and scenes vanish. Replace only Date.
