@@ -272,3 +272,19 @@ Read at the start of every session. One lesson per line group, with the measured
   turned 3D off for the whole session. Now one bad character is skipped, and 3D goes off only after 20 failed frames.
 - Run every film after a shared change, not a sample. The first picks passed, and the broken one was the tenth.
 - A blurred, darker crowd behind the fighters does more for readability than any detail on the fighters.
+
+## 2026-12-24 (trzecia runda: osiem paczek naraz)
+- Reviews by eight separate pairs of eyes found what one person had stopped seeing: fighters struck toward the camera
+  instead of the rival, and the feet slid. Turning the body 60 degrees toward the rival did more than any new model.
+- Compare the auto mode with a human-like bot. AUTO won more often than careful play, so playing by hand had no point.
+  Now AUTO is 16-25 points weaker from the second league on, and a match won by hand pays a bonus.
+- A second finger was ignored while the first one was down, and a cut that started on your own cat was lost. Test touch
+  with two real touch points, not with mouse clicks.
+- Parts that are fine alone collide when joined: a boss warning covered the name of a mix, two texts told the same
+  thing, two cups were drawn in one place. After joining, look at whole screens again, not only at the test results.
+- Difficulty has to be measured again after joining, because three parts changed it. One final was won 46% of the time.
+- Win rates per league, human-like bot, 20 whole games: 100, 89, 81 and 73%. A lost final is replayed at once.
+- Build worlds in slices of a few milliseconds behind a small loading sign. The first entry to a match froze the screen
+  for seconds, and nobody could tell if the game was broken.
+- Test scripts that jump straight into a match must wait for the loading sign, or they test an empty scene.
+- A local file server inside each test script cannot run out of its time limit in the middle of the work.
