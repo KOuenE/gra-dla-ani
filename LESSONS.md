@@ -223,3 +223,153 @@ Read at the start of every session. One lesson per line group, with the measured
 - A bar that fills during a match must be measured in real matches. The first version never filled before the end.
 - Give every new 3D prop a flat 2D version, because the weakest phones use a still background and would not show it.
 - A test that waits in the camp is stopped by a visitor scene. Switch visitors off in the test before blaming the game.
+
+## 2026-12-23 (three.js prosto na ekran, wzmocnienia, 14x gore, droga pokoju)
+- Draw WebGL straight on the screen and keep the 2D canvas transparent on top for texts only. No more copying of every
+  frame. Two worlds in one frame (a page turn) still need the old copy route, so keep it.
+- Per-frame effect queues must also be cleared in frames that skip the world (an open window). Otherwise shields and
+  glows add up and burn to white.
+- Blood that stays: stamp every drop once into one big texture and shade it wet. Cost does not grow with the amount.
+  Measured per execution: 2,900-5,300 drops and 26-114 pieces, before at most 420 and 24.
+- A pacifist route is not "blood off" with new words. It needs its own verbs (pet, hug, treat, dance), its own prize for
+  reading the rival (wishes), its own look for the beaten side (sits and waves), and its own ending.
+- Relabel by wrapping the few text functions with one dictionary, then run every string of the game through it and list
+  what still talks about fighting. Buttons share labels with fight texts, so map those where they are drawn.
+- A wrapper added later does not cover a save that was loaded at start. Old saves without the new field must be fixed in
+  both places. Here the "never fought" counter would have started from zero and given the peace ending for free.
+- Whole games by a bot without drawing take 2 s each, so tune with numbers. Matches to win the cup, active player:
+  before 49-52, now sword 43, full blood 43, peace 41 (first try 29, too easy).
+- Test each power-up alone against an even rival (win rate near 50%). With a weak rival everything shows 100%.
+- Compare speed only on the same scene. The old version was once measured still on the transition screen, and it looked
+  three times faster than it was.
+
+## 2026-12-24 (22 filmy na ostatni cios, nowe modele, mechaniki)
+- A finisher film needs its own empty stage: two actors, one backdrop, one light, everyone else hidden. Then every film
+  is only a list of moments (time, pose, camera, effect), and a new one takes a few lines.
+- Characters look alive from many small things at once: blinking, a mouth that moves only while text is being typed,
+  eyes on the speaker, hands that follow the kind of sentence. Arms alone always look like a puppet.
+- Give a crowd its hats, scarves and flags as separate copies only for those who wear them. Triangles fell from 1.2
+  million to 327 thousand with the same look.
+- See-through light beams add up with everything behind them. One strength looked right at night and burned the stands
+  white in the evening arena. Look at every arena, not at one.
+- A shield bubble grows with the body. On a giant it hid the giant, so give big units less damage instead.
+- Two buttons in one place show up only when both are ready at the same moment. Test new buttons with everything on.
+- New tricks for the player make the game easier even when a bot uses only half of them. Matches to win the cup, active
+  player: 45 before, 34 with the tricks, 41 after rivals got 10% more health and 6% more strength.
+- Freezing the clock with the browser test tool also takes over the frame loop, and scenes vanish. Replace only Date.
+
+## 2026-12-24 (druga runda: obraz, dźwięk, początek gry)
+- Play the first ten minutes as a stranger. The first match came only after four camp days, so a new player saw no fight
+  and no finisher. A short show match right after naming the team fixes it. It uses borrowed weapons and no league points.
+- One tip at a time. The parry lesson and the combo lesson came up together in the first fight, and nobody could tell
+  what to tap. A lesson now waits until the previous one is gone.
+- Measure sound like speed: render every effect to memory and print its peak. A normal hit peaked at 0.05 of 1.0. After
+  layering (low thump, noise snap, short room) hits sit at 0.3-0.7, with a limiter so nothing clips.
+- A light only behind the actors looks great on an empty stage and hides the actors. Night films needed a front light.
+- Simplified models by merging near points: 4.2 to 1.5 million triangles per frame, and a frame draws about 25% faster
+  in the software renderer. Never do it to thin things: whiskers turned into white splinters.
+- A new method on the character class was missing on the class for loose body parts. One film crashed, and the safety net
+  turned 3D off for the whole session. Now one bad character is skipped, and 3D goes off only after 20 failed frames.
+- Run every film after a shared change, not a sample. The first picks passed, and the broken one was the tenth.
+- A blurred, darker crowd behind the fighters does more for readability than any detail on the fighters.
+
+## 2026-12-24 (trzecia runda: osiem paczek naraz)
+- Reviews by eight separate pairs of eyes found what one person had stopped seeing: fighters struck toward the camera
+  instead of the rival, and the feet slid. Turning the body 60 degrees toward the rival did more than any new model.
+- Compare the auto mode with a human-like bot. AUTO won more often than careful play, so playing by hand had no point.
+  Now AUTO is 16-25 points weaker from the second league on, and a match won by hand pays a bonus.
+- A second finger was ignored while the first one was down, and a cut that started on your own cat was lost. Test touch
+  with two real touch points, not with mouse clicks.
+- Parts that are fine alone collide when joined: a boss warning covered the name of a mix, two texts told the same
+  thing, two cups were drawn in one place. After joining, look at whole screens again, not only at the test results.
+- Difficulty has to be measured again after joining, because three parts changed it. One final was won 46% of the time.
+- Win rates per league, human-like bot, 20 whole games: 100, 89, 81 and 73%. A lost final is replayed at once.
+- Build worlds in slices of a few milliseconds behind a small loading sign. The first entry to a match froze the screen
+  for seconds, and nobody could tell if the game was broken.
+- Test scripts that jump straight into a match must wait for the loading sign, or they test an empty scene.
+- A local file server inside each test script cannot run out of its time limit in the middle of the work.
+
+## 2026-12-25 (czwarta runda: okładki, komiks, ujęcie zwycięstwa, kamera filmowa, druga fala nowości)
+- Look at faces and films at full size. On a contact sheet every cover looked great; at full size a paw hid the hero's
+  eyes and a speech bubble sat on the friend's face.
+- An option nobody passes is a silent bug. The model had a "snap to the pose at once" switch, and the drawing path never
+  handed it over, so faces on frozen pictures were caught in the middle of a move.
+- When time stands still, nothing fades. The flash of the last hit stayed on the frozen cover and washed white cats out.
+  A freeze must first switch off the lights and bursts that count on time.
+- A clip with the same name in another file replaced a new one without a word. A script that lists functions and clips
+  defined twice (`dupy.py`) finds it in a second; run it after every join.
+- Attacks looked like paw waving because the legs never moved. A sheet with one row per attack and eight columns in time
+  showed it in 20 seconds; nobody had noticed it while playing.
+- What comes right after the last hit is seen in every match, so it deserves its own shot. Before: the title covered two
+  faces, the cards covered the feet and the team stood in a corner.
+- Keep one page with the game always running and send it small jobs. A check went from 90 seconds to about 10.
+- A comic page drawn from the match itself needs no new pictures: the game grabs four frames and paints them over.
+- Closed eyes drawn as a flat line look sleepy; drawn as an arch they laugh. Open mouths that are fine up close read as
+  screaming from ten steps away, so the happy crowd needs smaller mouths than the hero in a close-up.
+- The same 3D scene became film-like from three things only: a camera placed for the shot, a low angle, and a blurred
+  background. No new models. Conversations, the concert and the first look at the camp use it now.
+- Choose the detail level by the real distance to the camera. Close-ups used the far models because the level was
+  counted from the size on the flat map.
+- One letter used for two settings of the same object switched a drawing step off without an error. Search for the
+  letter before adding it.
+- A sky colour read past the end of its scale turned into stripes in the evening, and one wrong type turned it black.
+  Look at every place at morning, evening and night.
+- Compress before encrypting, never after: encrypted data does not shrink. The page went from 3.7 MB to 1.3 MB.
+- A test server must answer like the real host, also for folders and unknown paths, or the offline copy passes the test
+  and fails on the site.
+- Shortcuts in tests can invent a flaw: a scene opened by a script without its lead-in looked broken and was fine.
+- Closing the page during a match for two would have written the guest team over the real save. Every special mode needs
+  one test: close in the middle, open again, compare the save.
+- The player's last taps of a fight land exactly where the buttons of the next screen appear. Give new buttons a short
+  moment before they listen.
+- Test the joined version, not the parts: 36 test programs on the final file, each with its own seed, before sending it.
+
+## 25 December, later: snow, shop, fishing, the comic and the team photo
+- A season is one shared number in the materials, not new pictures. Snow, frost, blossom and autumn leaves came from the
+  same models with one uniform, for 7 more draw calls in winter and none in summer.
+- A test that changes only the light is not a night test: half of the game asks the clock. Change the clock itself.
+- Before placing a camera, write down where the big things stand (lamp string, flagpole, trees). Three close-ups had a
+  string of bulbs across a face. Props that can cover a face live in their own group, so a shot can hide them.
+- The talk camera assumes a standing head. Lying down, push-ups and a jump toward the camera each need their own shot;
+  a subject low on the ground is filmed from above.
+- To let someone peek from behind a log, sink the figure below the ground and check the depth in the picture:
+  36 units shows the ears, 20 shows the eyes.
+- A reward stays hidden until the moment it is given. The mat lay on the grass before anyone had brought it.
+- A full row of teeth reads as a snarl even in a smile. Only angry faces get it now.
+- Players see the camp more often than any film. Idle characters should already be in the middle of doing something, each
+  in a different place, the moment the screen opens.
+- Two modules used one field of a shared object and one top-level name. Both broke the page only after joining, so the
+  name check runs before every build.
+- Things held in a paw have their own axes. Ask the drawn part where it points, not its parent.
+- A long preview server needs an explicit time limit, or it dies in the middle of a check.
+
+## 25 December, night: living camp, actors and the first minutes
+- A new-player test must follow the tutorial like a hand does: drag, tap, read, answer. The old one could only tap, so it
+  walked between the camp and the forge for twenty minutes and looked like a bug in the game.
+- Test talks with the cats at their stations, not only idle. That is what a new player sees, and three camera flaws lived
+  only there. The cure was a story one: everybody puts the weights down and comes to the fire.
+- A paw on the chest needs the shoulder turned inward as well as the elbow bent. Compute the joint angles from the target
+  point once, then put the numbers in the pose table.
+- Parts that look flat, too dark or see-through may be inside out. A script that compares normals with the shape found
+  sleeves, cuffs, a beret, headphones, a hat brim and every forged blade.
+- Drawing many small parts as one mesh froze the teeth of every cat in one pose. A board with extreme faces showed it,
+  a normal scene did not. Parts that move later stay out of the joined mesh.
+- Someone who talks holds a weapon in one paw and speaks with the other. A gesture table for two paws needs a one-paw
+  version made by a function, not a second table.
+- Two guests must never arrive at once. The daily visitor waits outside the picture until the event of the day has
+  chosen its scene.
+- The gesture follows the words of the sentence, and it ends before the sentence does. Listeners react after the last
+  word, each with a different delay.
+- A module cannot use a constant of a later module while loading. The page then dies without a picture, so a one-second
+  start test runs after every build.
+- A large photo is the same 3D world drawn a second time with a different frame width. Afterwards give the camera back
+  and clear the stored view, or the screen keeps the proportions of the photo.
+- Cut-out without a green screen: the same characters on black and on white; the difference is the transparency. Turn
+  vignette and bloom off for it, or grey corners stay.
+- A frame that holds a whole group is computed straight from bone positions (the largest reach in four directions).
+  Measure after the poses are set: a test that drew every 60th frame gave a shifted frame.
+- `enabled` of a button is a function, not a value. Assigning `true` breaks drawing of the whole window.
+- A test that prints a failure must also end with an error code. One printed the fault and still ended with 0, so the
+  summary of 44 programs looked clean. Search the logs for the failure word as well.
+- An activity for two can be drawn before the second cat has joined and before its clock starts. Draw nothing until
+  both places are known.
