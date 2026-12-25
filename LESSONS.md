@@ -288,3 +288,38 @@ Read at the start of every session. One lesson per line group, with the measured
   for seconds, and nobody could tell if the game was broken.
 - Test scripts that jump straight into a match must wait for the loading sign, or they test an empty scene.
 - A local file server inside each test script cannot run out of its time limit in the middle of the work.
+
+## 2026-12-25 (czwarta runda: okładki, komiks, ujęcie zwycięstwa, kamera filmowa, druga fala nowości)
+- Look at faces and films at full size. On a contact sheet every cover looked great; at full size a paw hid the hero's
+  eyes and a speech bubble sat on the friend's face.
+- An option nobody passes is a silent bug. The model had a "snap to the pose at once" switch, and the drawing path never
+  handed it over, so faces on frozen pictures were caught in the middle of a move.
+- When time stands still, nothing fades. The flash of the last hit stayed on the frozen cover and washed white cats out.
+  A freeze must first switch off the lights and bursts that count on time.
+- A clip with the same name in another file replaced a new one without a word. A script that lists functions and clips
+  defined twice (`dupy.py`) finds it in a second; run it after every join.
+- Attacks looked like paw waving because the legs never moved. A sheet with one row per attack and eight columns in time
+  showed it in 20 seconds; nobody had noticed it while playing.
+- What comes right after the last hit is seen in every match, so it deserves its own shot. Before: the title covered two
+  faces, the cards covered the feet and the team stood in a corner.
+- Keep one page with the game always running and send it small jobs. A check went from 90 seconds to about 10.
+- A comic page drawn from the match itself needs no new pictures: the game grabs four frames and paints them over.
+- Closed eyes drawn as a flat line look sleepy; drawn as an arch they laugh. Open mouths that are fine up close read as
+  screaming from ten steps away, so the happy crowd needs smaller mouths than the hero in a close-up.
+- The same 3D scene became film-like from three things only: a camera placed for the shot, a low angle, and a blurred
+  background. No new models. Conversations, the concert and the first look at the camp use it now.
+- Choose the detail level by the real distance to the camera. Close-ups used the far models because the level was
+  counted from the size on the flat map.
+- One letter used for two settings of the same object switched a drawing step off without an error. Search for the
+  letter before adding it.
+- A sky colour read past the end of its scale turned into stripes in the evening, and one wrong type turned it black.
+  Look at every place at morning, evening and night.
+- Compress before encrypting, never after: encrypted data does not shrink. The page went from 3.7 MB to 1.3 MB.
+- A test server must answer like the real host, also for folders and unknown paths, or the offline copy passes the test
+  and fails on the site.
+- Shortcuts in tests can invent a flaw: a scene opened by a script without its lead-in looked broken and was fine.
+- Closing the page during a match for two would have written the guest team over the real save. Every special mode needs
+  one test: close in the middle, open again, compare the save.
+- The player's last taps of a fight land exactly where the buttons of the next screen appear. Give new buttons a short
+  moment before they listen.
+- Test the joined version, not the parts: 36 test programs on the final file, each with its own seed, before sending it.
