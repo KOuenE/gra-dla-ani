@@ -323,3 +323,22 @@ Read at the start of every session. One lesson per line group, with the measured
 - The player's last taps of a fight land exactly where the buttons of the next screen appear. Give new buttons a short
   moment before they listen.
 - Test the joined version, not the parts: 36 test programs on the final file, each with its own seed, before sending it.
+
+## 25 December, later: snow, shop, fishing, the comic and the team photo
+- A season is one shared number in the materials, not new pictures. Snow, frost, blossom and autumn leaves came from the
+  same models with one uniform, for 7 more draw calls in winter and none in summer.
+- A test that changes only the light is not a night test: half of the game asks the clock. Change the clock itself.
+- Before placing a camera, write down where the big things stand (lamp string, flagpole, trees). Three close-ups had a
+  string of bulbs across a face. Props that can cover a face live in their own group, so a shot can hide them.
+- The talk camera assumes a standing head. Lying down, push-ups and a jump toward the camera each need their own shot;
+  a subject low on the ground is filmed from above.
+- To let someone peek from behind a log, sink the figure below the ground and check the depth in the picture:
+  36 units shows the ears, 20 shows the eyes.
+- A reward stays hidden until the moment it is given. The mat lay on the grass before anyone had brought it.
+- A full row of teeth reads as a snarl even in a smile. Only angry faces get it now.
+- Players see the camp more often than any film. Idle characters should already be in the middle of doing something, each
+  in a different place, the moment the screen opens.
+- Two modules used one field of a shared object and one top-level name. Both broke the page only after joining, so the
+  name check runs before every build.
+- Things held in a paw have their own axes. Ask the drawn part where it points, not its parent.
+- A long preview server needs an explicit time limit, or it dies in the middle of a check.
