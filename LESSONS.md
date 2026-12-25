@@ -342,3 +342,34 @@ Read at the start of every session. One lesson per line group, with the measured
   name check runs before every build.
 - Things held in a paw have their own axes. Ask the drawn part where it points, not its parent.
 - A long preview server needs an explicit time limit, or it dies in the middle of a check.
+
+## 25 December, night: living camp, actors and the first minutes
+- A new-player test must follow the tutorial like a hand does: drag, tap, read, answer. The old one could only tap, so it
+  walked between the camp and the forge for twenty minutes and looked like a bug in the game.
+- Test talks with the cats at their stations, not only idle. That is what a new player sees, and three camera flaws lived
+  only there. The cure was a story one: everybody puts the weights down and comes to the fire.
+- A paw on the chest needs the shoulder turned inward as well as the elbow bent. Compute the joint angles from the target
+  point once, then put the numbers in the pose table.
+- Parts that look flat, too dark or see-through may be inside out. A script that compares normals with the shape found
+  sleeves, cuffs, a beret, headphones, a hat brim and every forged blade.
+- Drawing many small parts as one mesh froze the teeth of every cat in one pose. A board with extreme faces showed it,
+  a normal scene did not. Parts that move later stay out of the joined mesh.
+- Someone who talks holds a weapon in one paw and speaks with the other. A gesture table for two paws needs a one-paw
+  version made by a function, not a second table.
+- Two guests must never arrive at once. The daily visitor waits outside the picture until the event of the day has
+  chosen its scene.
+- The gesture follows the words of the sentence, and it ends before the sentence does. Listeners react after the last
+  word, each with a different delay.
+- A module cannot use a constant of a later module while loading. The page then dies without a picture, so a one-second
+  start test runs after every build.
+- A large photo is the same 3D world drawn a second time with a different frame width. Afterwards give the camera back
+  and clear the stored view, or the screen keeps the proportions of the photo.
+- Cut-out without a green screen: the same characters on black and on white; the difference is the transparency. Turn
+  vignette and bloom off for it, or grey corners stay.
+- A frame that holds a whole group is computed straight from bone positions (the largest reach in four directions).
+  Measure after the poses are set: a test that drew every 60th frame gave a shifted frame.
+- `enabled` of a button is a function, not a value. Assigning `true` breaks drawing of the whole window.
+- A test that prints a failure must also end with an error code. One printed the fault and still ended with 0, so the
+  summary of 44 programs looked clean. Search the logs for the failure word as well.
+- An activity for two can be drawn before the second cat has joined and before its clock starts. Draw nothing until
+  both places are known.
